@@ -1,0 +1,57 @@
+{
+  "id": "25-currency",
+  "risk": "currency",
+  "provider": "Stripe",
+  "title": "Decimal zero is still invalid",
+  "premise": "Even a zero decimal suffix is ambiguous on a whole-yen charge.",
+  "events": [
+    {
+      "id": "evt_1",
+      "type": "charge.captured",
+      "data": {
+        "object": {
+          "charge": "demo_25-currency",
+          "currency": "JPY",
+          "amount": "650",
+          "fee": "20"
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_25-currency",
+          "currency": "JPY",
+          "amount": "50.00",
+          "refund": "credit_2"
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_25-currency",
+          "currency": "USD",
+          "amount": "1.00",
+          "refund": "credit_a"
+        }
+      }
+    },
+    {
+      "id": "evt_4",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_25-currency",
+          "currency": "JPY",
+          "amount": "50",
+          "refund": "credit_4"
+        }
+      }
+    }
+  ]
+}

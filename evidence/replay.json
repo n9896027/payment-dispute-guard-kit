@@ -1,0 +1,90 @@
+{
+  "id": "01-open",
+  "risk": "open",
+  "title": "Refund during a dispute",
+  "premise": "Support tries to refund $42 while the cardholder’s dispute is open.",
+  "provider": "Stripe",
+  "currency": "USD",
+  "trace": [
+    {
+      "event": {
+        "id": "evt_1",
+        "type": "charge.captured",
+        "charge": "demo_01-open",
+        "currency": "USD",
+        "amount": "120.00",
+        "fee": "3.60"
+      },
+      "status": 200,
+      "code": "captured",
+      "minor": null,
+      "state": {
+        "dispute": "none",
+        "gross": "12000",
+        "fee": "360",
+        "refunded": "0",
+        "loss": "0",
+        "net": "11640",
+        "manualReview": false,
+        "accountAction": "none"
+      }
+    },
+    {
+      "event": {
+        "id": "evt_2",
+        "type": "dispute.open",
+        "charge": "demo_01-open",
+        "currency": "USD",
+        "dispute": "case_one",
+        "revision": 1
+      },
+      "status": 200,
+      "code": "opened",
+      "minor": null,
+      "state": {
+        "dispute": "open",
+        "gross": "12000",
+        "fee": "360",
+        "refunded": "0",
+        "loss": "0",
+        "net": "11640",
+        "manualReview": false,
+        "accountAction": "none"
+      }
+    },
+    {
+      "event": {
+        "id": "evt_3",
+        "type": "refund.request",
+        "charge": "demo_01-open",
+        "currency": "USD",
+        "amount": "42.00",
+        "refund": "credit_3"
+      },
+      "status": 409,
+      "code": "charge_dispute_open",
+      "minor": "4200",
+      "state": {
+        "dispute": "open",
+        "gross": "12000",
+        "fee": "360",
+        "refunded": "0",
+        "loss": "0",
+        "net": "11640",
+        "manualReview": false,
+        "accountAction": "none"
+      }
+    }
+  ],
+  "final": {
+    "dispute": "open",
+    "gross": "12000",
+    "fee": "360",
+    "refunded": "0",
+    "loss": "0",
+    "net": "11640",
+    "manualReview": false,
+    "accountAction": "none"
+  },
+  "verified": true
+}

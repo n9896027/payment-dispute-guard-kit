@@ -1,0 +1,49 @@
+{
+  "id": "17-balance",
+  "risk": "balance",
+  "provider": "Paddle",
+  "title": "Three-way split",
+  "premise": "Rounding stays explicit as two equal credits and a remainder use the full principal.",
+  "events": [
+    {
+      "event_id": "evt_1",
+      "event_type": "charge.captured",
+      "data": {
+        "charge": "demo_17-balance",
+        "currency": "GBP",
+        "amount": "10.00",
+        "fee": "0.59"
+      }
+    },
+    {
+      "event_id": "evt_2",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_17-balance",
+        "currency": "GBP",
+        "amount": "3.33",
+        "refund": "credit_2"
+      }
+    },
+    {
+      "event_id": "evt_3",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_17-balance",
+        "currency": "GBP",
+        "amount": "3.33",
+        "refund": "credit_3"
+      }
+    },
+    {
+      "event_id": "evt_4",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_17-balance",
+        "currency": "GBP",
+        "amount": "3.34",
+        "refund": "credit_4"
+      }
+    }
+  ]
+}

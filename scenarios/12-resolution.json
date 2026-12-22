@@ -1,0 +1,49 @@
+{
+  "id": "12-resolution",
+  "risk": "resolution",
+  "provider": "Creem",
+  "title": "Loss goes to review",
+  "premise": "The model assigns the outstanding principal to loss and puts the case in a human queue.",
+  "events": [
+    {
+      "id": "evt_1",
+      "eventType": "charge.captured",
+      "object": {
+        "charge": "demo_12-resolution",
+        "currency": "EUR",
+        "amount": "99.00",
+        "fee": "2.97"
+      }
+    },
+    {
+      "id": "evt_2",
+      "eventType": "dispute.open",
+      "object": {
+        "charge": "demo_12-resolution",
+        "currency": "EUR",
+        "dispute": "case_one",
+        "revision": 1
+      }
+    },
+    {
+      "id": "evt_3",
+      "eventType": "dispute.lost",
+      "object": {
+        "charge": "demo_12-resolution",
+        "currency": "EUR",
+        "dispute": "case_one",
+        "revision": 2
+      }
+    },
+    {
+      "id": "evt_4",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_12-resolution",
+        "currency": "EUR",
+        "amount": "10.00",
+        "refund": "credit_4"
+      }
+    }
+  ]
+}

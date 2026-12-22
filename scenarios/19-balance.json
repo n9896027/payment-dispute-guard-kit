@@ -1,0 +1,57 @@
+{
+  "id": "19-balance",
+  "risk": "balance",
+  "provider": "Stripe",
+  "title": "Fee survives a full refund",
+  "premise": "Credits consume every yen. A subsequent request cannot draw from the retained fee.",
+  "events": [
+    {
+      "id": "evt_1",
+      "type": "charge.captured",
+      "data": {
+        "object": {
+          "charge": "demo_19-balance",
+          "currency": "JPY",
+          "amount": "3400",
+          "fee": "100"
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_19-balance",
+          "currency": "JPY",
+          "amount": "1200",
+          "refund": "credit_2"
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_19-balance",
+          "currency": "JPY",
+          "amount": "2200",
+          "refund": "credit_3"
+        }
+      }
+    },
+    {
+      "id": "evt_4",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_19-balance",
+          "currency": "JPY",
+          "amount": "1",
+          "refund": "credit_4"
+        }
+      }
+    }
+  ]
+}

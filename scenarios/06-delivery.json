@@ -1,0 +1,49 @@
+{
+  "id": "06-delivery",
+  "risk": "delivery",
+  "provider": "Creem",
+  "title": "Duplicate capture",
+  "premise": "A delivery retry must not add to the original principal or its fee.",
+  "events": [
+    {
+      "id": "evt_1",
+      "eventType": "charge.captured",
+      "object": {
+        "charge": "demo_06-delivery",
+        "currency": "USD",
+        "amount": "70.00",
+        "fee": "2.00"
+      }
+    },
+    {
+      "id": "evt_1",
+      "eventType": "charge.captured",
+      "object": {
+        "charge": "demo_06-delivery",
+        "currency": "USD",
+        "amount": "70.00",
+        "fee": "2.00"
+      }
+    },
+    {
+      "id": "evt_3",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_06-delivery",
+        "currency": "USD",
+        "amount": "7.00",
+        "refund": "credit_3"
+      }
+    },
+    {
+      "id": "evt_3",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_06-delivery",
+        "currency": "USD",
+        "amount": "7.00",
+        "refund": "credit_3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "21-currency",
+  "risk": "currency",
+  "provider": "Creem",
+  "title": "Fractional yen",
+  "premise": "A fractional request fails before arithmetic. A whole-yen request can follow.",
+  "events": [
+    {
+      "id": "evt_1",
+      "eventType": "charge.captured",
+      "object": {
+        "charge": "demo_21-currency",
+        "currency": "JPY",
+        "amount": "3500",
+        "fee": "90"
+      }
+    },
+    {
+      "id": "evt_2",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_21-currency",
+        "currency": "JPY",
+        "amount": "10.50",
+        "refund": "credit_2"
+      }
+    },
+    {
+      "id": "evt_3",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_21-currency",
+        "currency": "JPY",
+        "amount": "10",
+        "refund": "credit_3"
+      }
+    }
+  ]
+}

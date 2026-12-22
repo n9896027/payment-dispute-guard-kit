@@ -1,0 +1,39 @@
+{
+  "id": "23-currency",
+  "risk": "currency",
+  "provider": "Paddle",
+  "title": "No implicit exchange",
+  "premise": "A sterling credit cannot reduce a euro charge, even with matching decimal scales.",
+  "events": [
+    {
+      "event_id": "evt_1",
+      "event_type": "charge.captured",
+      "data": {
+        "charge": "demo_23-currency",
+        "currency": "EUR",
+        "amount": "58.00",
+        "fee": "1.75"
+      }
+    },
+    {
+      "event_id": "evt_2",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_23-currency",
+        "currency": "GBP",
+        "amount": "2.00",
+        "refund": "credit_a"
+      }
+    },
+    {
+      "event_id": "evt_3",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_23-currency",
+        "currency": "EUR",
+        "amount": "2.00",
+        "refund": "credit_b"
+      }
+    }
+  ]
+}

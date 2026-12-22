@@ -1,0 +1,8 @@
+{
+  "node": "v26.0.0",
+  "rounds": 1000,
+  "scenarios": 25000,
+  "events": 102000,
+  "elapsedMs": 155.132125,
+  "eventsPerSecond": 657504
+}

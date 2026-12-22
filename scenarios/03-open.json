@@ -1,0 +1,49 @@
+{
+  "id": "03-open",
+  "risk": "open",
+  "provider": "Creem",
+  "title": "Credit before the freeze",
+  "premise": "An earlier partial credit stands. The remaining balance is locked during review.",
+  "events": [
+    {
+      "id": "evt_1",
+      "eventType": "charge.captured",
+      "object": {
+        "charge": "demo_03-open",
+        "currency": "GBP",
+        "amount": "89.99",
+        "fee": "2.79"
+      }
+    },
+    {
+      "id": "evt_2",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_03-open",
+        "currency": "GBP",
+        "amount": "20.00",
+        "refund": "credit_2"
+      }
+    },
+    {
+      "id": "evt_3",
+      "eventType": "dispute.open",
+      "object": {
+        "charge": "demo_03-open",
+        "currency": "GBP",
+        "dispute": "case_one",
+        "revision": 2
+      }
+    },
+    {
+      "id": "evt_4",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_03-open",
+        "currency": "GBP",
+        "amount": "69.99",
+        "refund": "credit_4"
+      }
+    }
+  ]
+}

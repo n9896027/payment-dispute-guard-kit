@@ -1,0 +1,69 @@
+{
+  "id": "09-delivery",
+  "risk": "delivery",
+  "provider": "Creem",
+  "title": "Stale notice after loss",
+  "premise": "Opening revisions arrive out of order, followed by a loss and a delayed retry.",
+  "events": [
+    {
+      "id": "evt_1",
+      "eventType": "charge.captured",
+      "object": {
+        "charge": "demo_09-delivery",
+        "currency": "JPY",
+        "amount": "12000",
+        "fee": "300"
+      }
+    },
+    {
+      "id": "evt_2",
+      "eventType": "dispute.open",
+      "object": {
+        "charge": "demo_09-delivery",
+        "currency": "JPY",
+        "dispute": "case_one",
+        "revision": 5
+      }
+    },
+    {
+      "id": "evt_3",
+      "eventType": "dispute.open",
+      "object": {
+        "charge": "demo_09-delivery",
+        "currency": "JPY",
+        "dispute": "case_one",
+        "revision": 2
+      }
+    },
+    {
+      "id": "evt_4",
+      "eventType": "dispute.lost",
+      "object": {
+        "charge": "demo_09-delivery",
+        "currency": "JPY",
+        "dispute": "case_one",
+        "revision": 6
+      }
+    },
+    {
+      "id": "evt_2",
+      "eventType": "dispute.open",
+      "object": {
+        "charge": "demo_09-delivery",
+        "currency": "JPY",
+        "dispute": "case_one",
+        "revision": 5
+      }
+    },
+    {
+      "id": "evt_6",
+      "eventType": "dispute.open",
+      "object": {
+        "charge": "demo_09-delivery",
+        "currency": "JPY",
+        "dispute": "case_one",
+        "revision": 4
+      }
+    }
+  ]
+}

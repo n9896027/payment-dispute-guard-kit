@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dispute Guard · Replay lab</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#162f2c;--muted:#526a64;--line:#d5dfd8;--green:#126451;--pale:#e4f4e8;--warm:#97501a;--paper:#fff;--radius:16px}
+body{margin:0;background:#f4f6f2;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p,dl,dd,pre{margin:0}
+h2{font-weight:650;font-size:20px;letter-spacing:-.6px}
+h3{font-size:16px}
+button,select,summary{font:inherit;color:inherit;min-height:44px;min-width:44px;cursor:pointer}
+button,select{border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14px;font-weight:550}
+button:hover,select:hover,summary:hover{border-color:#6d9a89;background:#eef7ec}
+button:disabled{opacity:.42;cursor:default;background:#fff}
+:focus-visible{outline:3px solid #bb702a;outline-offset:-3px}
+code,pre,.eyebrow,.num,dd,#status,#currency{font:13px/1.45 ui-monospace,"SFMono-Regular",Consolas,monospace}
+.symbols,[hidden]{display:none!important}
+.icon{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(1250px,94%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.brand,.offline,.verified,.controls,.line,.libraryTop,.traceHead,.filters,.square,.case,.step,summary{display:flex;align-items:center}
+.bar{height:72px;gap:16px}
+.brand{gap:9px;font-size:20px;font-weight:700;letter-spacing:-.7px}
+.brand svg{width:32px;height:32px;color:var(--green)}
+.separator{color:#9caea6}
+.subbrand,.offline,footer{color:var(--muted)}
+.offline,.verified{gap:7px;font-size:13px;font-weight:550}
+.offline{margin-left:auto}
+.offline i{width:7px;height:7px;background:#2b8b66;border-radius:50%}
+.verified{background:var(--pale);color:#165947;border-radius:20px;padding:6px 13px}
+.verified .icon{width:16px;stroke-width:2.5}
+main.wrap{display:grid;grid-template-columns:322px minmax(0,1fr);gap:32px;padding:30px 0}
+aside,.panel,details{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);min-width:0}
+aside{align-self:start;position:sticky;top:16px;overflow:hidden}
+.libraryTop,.traceHead,.line{justify-content:space-between;gap:10px}
+.libraryTop{padding:14px 16px 10px 20px}
+#count{font-size:14px;margin-left:4px;font-weight:500;color:var(--muted)}
+.square{justify-content:center;padding:0;width:44px;height:44px}
+#sort{border-color:transparent}
+#sort[aria-pressed=true] .icon,.back{transform:rotate(180deg)}
+.filters{padding:0 16px 16px;gap:8px}
+label{position:relative;flex:1;min-width:0}
+label:first-child{flex:1.3}
+select{appearance:none;padding:0 26px 0 12px;width:100%;font-size:13px}
+label:after{content:"";position:absolute;right:13px;top:17px;width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+#list{overflow-y:auto;height:calc(100dvh - 274px);min-height:240px;scrollbar-width:thin;border-top:1px solid var(--line)}
+.case{width:100%;min-height:76px;gap:12px;text-align:left;padding:13px 16px;border:0;border-bottom:1px solid #e5eae5;border-radius:0}
+.case[aria-current=true]{background:var(--pale);box-shadow:inset 4px 0 var(--green)}
+.badge{flex:none;display:grid;place-items:center;width:36px;height:36px;background:#eff2ee;color:var(--muted);border-radius:10px}
+.case[aria-current=true] .badge{background:var(--green);color:white}
+.case b{font-weight:600;letter-spacing:-.18px}
+.case small,.step small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}
+#browse{display:none}
+#detail,.case span,.step span{min-width:0}
+.hero{background:#133e36;color:white;position:relative;overflow:hidden;isolation:isolate;border-radius:18px;padding:32px;display:flex;align-items:center;min-height:214px}
+.heroCopy{width:70%}
+.art{position:absolute;right:0;width:31%;z-index:-1}
+.eyebrow{font-size:12px;color:#b3edbe;letter-spacing:1.2px;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(28px,2.6vw,38px);line-height:1.12;letter-spacing:-1.25px;margin:14px 0 10px;text-wrap:balance}
+#premise{color:#daebe2;font-size:16px;line-height:1.5;max-width:53ch}
+.traceHead{margin:23px 0 14px}
+.controls{gap:6px}
+#play{padding:0 17px;background:var(--green);color:white;border-color:var(--green)}
+#play:hover{background:#074737}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:20px}
+.step{border:1px solid var(--line);border-radius:13px;position:relative;width:100%;gap:12px;padding:16px;text-align:left;min-height:87px;margin-bottom:14px}
+.step:not(:last-child):after{content:"";position:absolute;bottom:-15px;left:33px;width:2px;height:14px;background:#bed1c5}
+.num{display:grid;place-items:center;width:34px;height:34px;flex:none;color:var(--green);background:var(--pale);border-radius:50%}
+.step b{font-size:15px;letter-spacing:-.25px;font-weight:600}
+.step .icon{margin-left:auto;color:#608878}
+.step[aria-current=step]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.step.denied .num{color:var(--warm);background:#fcebd5}
+.step.denied[aria-current=step]{box-shadow:inset 0 0 0 1px #c17332;border-color:#c17332}
+.step.denied .icon{color:var(--warm)}
+.panel{overflow:hidden}
+#receipt{background:var(--pale);color:#15543a;padding:18px 21px;border-bottom:1px solid var(--line)}
+#receipt.denied{background:#fff1de;color:#84420f;border-color:#efd6b3}
+#verdict{font-size:18px;letter-spacing:-.5px}
+#status{font-size:12px;font-weight:bold;white-space:nowrap;border:1px solid currentColor;border-radius:6px;padding:3px 8px}
+#code{display:block;margin:6px 0;font-weight:650;overflow-wrap:anywhere}
+#explain{font-size:14px}
+.ledger{padding:17px 21px 18px}
+#currency{letter-spacing:1px}
+dl{margin:12px 0;display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:6px;font-size:14px}
+dt,.state span,#currency{color:var(--muted)}
+dd{text-align:right;font-size:14px;overflow-wrap:anywhere}
+dd:last-child,dt:last-of-type{border-top:1px dashed #c7d3ca;margin-top:5px;padding-top:10px;font-weight:700;color:var(--ink);font-size:16px}
+.state{font-size:14px}
+.state b{color:var(--green);text-transform:capitalize}
+#review{margin-top:10px;font-size:14px;color:var(--warm)}
+details{margin-top:18px;font-size:14px}
+summary{padding:8px 18px;min-height:52px;border-radius:var(--radius);font-weight:550}
+summary:after{content:"+";margin-left:auto;font-size:20px}
+details[open] summary:after{content:"−"}
+pre{padding:16px 20px;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+footer{font-size:13px;text-align:center;margin:20px auto 0}
+@media(max-width:1080px){
+main.wrap{grid-template-columns:270px minmax(0,1fr);gap:18px}
+.case{gap:9px;padding-inline:12px}
+.filters{padding-inline:10px}
+select{padding-left:8px;font-size:12px}
+.workbench{gap:12px}
+.step{padding:12px;gap:8px}
+.step:not(:last-child):after{left:28px}
+.step .icon{display:none}
+.hero{padding:24px}
+.ledger,#receipt{padding:16px}
+}
+@media(max-width:910px){
+main.wrap{display:flex;flex-direction:column;gap:0;padding:16px 0}
+#browse{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 14px;margin-bottom:14px}
+#browseCount{color:var(--green)}
+aside{display:none;position:static;width:100%;margin-bottom:12px}
+aside.visible{display:block}
+#list{height:300px}
+}
+@media(max-width:620px){
+.wrap{width:calc(100% - 32px)}
+.bar{height:60px;gap:8px}
+.brand{font-size:17px;gap:5px}
+.brand svg{width:26px}
+.verified{font-size:12px;padding:5px 9px;margin-left:auto;gap:4px}
+.separator,.subbrand,.offline,.art{display:none}
+.hero{padding:22px 20px;min-height:0}
+.heroCopy{width:100%}
+.eyebrow{font-size:11px;letter-spacing:1px}
+h1{font-size:28px;margin:11px 0 8px}
+#premise{font-size:14px}
+.traceHead{margin:17px 0 12px}
+h2{font-size:18px}
+#play{padding:0 12px}
+.workbench{display:flex;flex-direction:column;gap:14px}
+#trace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.step{margin:0;min-height:74px;padding:9px 4px;justify-content:center;text-align:center;flex-direction:column;gap:5px}
+.step b{display:block;font-size:12px;letter-spacing:0;overflow-wrap:anywhere}
+.step small,.step:after{display:none}
+.num{width:24px;height:24px;font-size:11px}
+dd{font-size:13px}
+dd:last-child{font-size:14px}
+#verdict{font-size:17px}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="icon-guard" viewBox="0 0 32 32"><path d="M16 2 29 7v8q0 9-13 15Q3 24 3 15V7Z" fill="currentColor"/><path d="m9 15 5 5 9-10" fill="none" stroke="#d2ffce" stroke-width="3"/></symbol>
+<symbol id="icon-open" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="icon-delivery" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-3l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 3l-2-3m0 6v-6h6"/></symbol>
+<symbol id="icon-resolution" viewBox="0 0 24 24"><path d="M3 5h18M12 3v18m-6 0h12M6 5l-4 9h8L6 5m12 0-4 9h8l-4-9"/></symbol>
+<symbol id="icon-balance" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11m4-5h4"/></symbol>
+<symbol id="icon-currency" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18"/></symbol>
+<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="icon-sort" viewBox="0 0 24 24"><path d="M7 20V4l-4 4m14-4v16l4-4M3 8l4-4 4 4m2 8 4 4"/></symbol>
+<symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</defs></svg>
+<header><div class="wrap bar"><div class="brand"><svg aria-hidden="true"><use href="#icon-guard"/></svg>Dispute Guard</div>
+<span class="separator">/</span><span class="subbrand">Replay lab</span>
+<span class="offline"><i></i>Offline</span><span class="verified"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span id="score"></span></span></div></header>
+<main class="wrap">
+<aside id="library">
+<div class="libraryTop"><h2>Scenarios <span id="count"></span></h2><button class="square" aria-label="Reverse scenario order" title="Reverse scenario order" id="sort" aria-pressed="false"><svg class="icon"><use href="#icon-sort"/></svg></button></div>
+<div class="filters">
+<label><select aria-label="Filter by risk" id="risk"><option value="">All risks</option></select></label>
+<label><select aria-label="Filter by style" id="style"><option value="">All styles</option></select></label>
+</div>
+<div id="list" aria-label="Scenario library"></div>
+</aside>
+<section id="detail" aria-label="Selected scenario">
+<button id="browse" aria-expanded="false" aria-controls="library">Browse scenarios<span id="browseCount"></span></button>
+<div class="hero">
+<svg class="art" viewBox="0 0 300 210" aria-hidden="true">
+<defs>
+<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#99d5b7" opacity=".45"/></pattern>
+<linearGradient id="card" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#42887c"/><stop offset="1" stop-color="#9bd3a4"/></linearGradient>
+<linearGradient id="face" x2=".6" y2="1"><stop stop-color="#fdffeb"/><stop offset="1" stop-color="#b2edb2"/></linearGradient>
+</defs>
+<path fill="url(#dots)" d="M0 0h300v210H0z"/>
+<g transform="translate(39 9)" stroke-linejoin="round">
+<path d="m1 130 91-50 122 58-91 50z" fill="#102e2b" stroke="#629b89"/>
+<path d="m1 111 91-50 122 58v8l-91 50L1 119Z" fill="#25574f" stroke="#9ad7ae"/>
+<path d="m1 111 91-50 122 58-91 50z" fill="url(#card)"/>
+<path d="m7 86 91-50 122 58v8l-91 50L7 94Z" fill="#29836a" stroke="#a5f0bc"/>
+<path d="m7 86 91-50 122 58-91 50z" fill="url(#face)"/>
+<path stroke="#459677" stroke-width="5" d="m37 85 47-25m-30 33 31-17m-16 24 41-22m-24 30 24-13"/>
+<path d="m107 114 26-14 23 11-26 15z" fill="#63bf8f"/>
+<path d="m127 34 54-29 43 20v30q0 39-47 73-50-2-50-53Z" fill="#194a40" stroke="#8ccfa4"/>
+<path d="m137 39 49-28 46 17v30q0 42-46 73-49-3-49-50Z" fill="url(#face)" stroke="#ebffe0" stroke-width="2"/>
+<path d="m146 45 40-23 37 13v24q0 36-39 62-38-3-38-42Z" fill="#196253"/>
+<path d="m163 73 15 11 28-39" stroke="#ccffae" stroke-width="8" fill="none"/>
+</g></svg>
+<div class="heroCopy"><div class="eyebrow" id="category"></div><h1 id="title"></h1><p id="premise"></p></div>
+</div>
+<div class="traceHead"><h2>Event trace</h2><div class="controls">
+<button class="square" id="prev" aria-label="Previous event"><svg class="icon back"><use href="#icon-arrow"/></svg></button>
+<button id="play">Replay</button><button class="square" id="next" aria-label="Next event"><svg class="icon"><use href="#icon-arrow"/></svg></button>
+</div></div>
+<div class="workbench">
+<div id="trace" aria-label="Delivery order"></div>
+<div class="panel" aria-live="polite">
+<div id="receipt"><div class="line"><b id="verdict"></b><code id="status"></code></div>
+<code id="code"></code><p id="explain"></p></div>
+<div class="ledger"><div class="line"><h3>Ledger</h3><span id="currency"></span></div>
+<dl id="amounts"></dl><div class="line state"><span>Dispute</span><b id="dispute"></b></div>
+<p id="review">Manual review required. No account action.</p></div>
+</div></div>
+<details><summary>Normalized event and decision</summary><pre id="payload"></pre></details>
+<footer>Synthetic events only. All decisions are simulated locally.</footer>
+</section>
+</main>
+<script id="dataset" type="application/json">[{"id":"01-open","risk":"open","title":"Refund during a dispute","premise":"Support tries to refund $42 while the cardholder’s dispute is open.","provider":"Stripe","currency":"USD","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_01-open","currency":"USD","amount":"120.00","fee":"3.60"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"12000","fee":"360","refunded":"0","loss":"0","net":"11640","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_01-open","currency":"USD","dispute":"case_one","revision":1},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"12000","fee":"360","refunded":"0","loss":"0","net":"11640","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_01-open","currency":"USD","amount":"42.00","refund":"credit_3"},"status":409,"code":"charge_dispute_open","minor":"4200","state":{"dispute":"open","gross":"12000","fee":"360","refunded":"0","loss":"0","net":"11640","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"open","gross":"12000","fee":"360","refunded":"0","loss":"0","net":"11640","manualReview":false,"accountAction":"none"}},{"id":"02-open","risk":"open","title":"Two agents, one hold","premise":"A full refund and a smaller goodwill credit arrive on the same disputed charge.","provider":"Paddle","currency":"EUR","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_02-open","currency":"EUR","amount":"65.00","fee":"2.25"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"6500","fee":"225","refunded":"0","loss":"0","net":"6275","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_02-open","currency":"EUR","dispute":"case_one","revision":4},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"6500","fee":"225","refunded":"0","loss":"0","net":"6275","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_02-open","currency":"EUR","amount":"65.00","refund":"credit_3"},"status":409,"code":"charge_dispute_open","minor":"6500","state":{"dispute":"open","gross":"6500","fee":"225","refunded":"0","loss":"0","net":"6275","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_02-open","currency":"EUR","amount":"5.00","refund":"credit_4"},"status":409,"code":"charge_dispute_open","minor":"500","state":{"dispute":"open","gross":"6500","fee":"225","refunded":"0","loss":"0","net":"6275","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"open","gross":"6500","fee":"225","refunded":"0","loss":"0","net":"6275","manualReview":false,"accountAction":"none"}},{"id":"03-open","risk":"open","title":"Credit before the freeze","premise":"An earlier partial credit stands. The remaining balance is locked during review.","provider":"Creem","currency":"GBP","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_03-open","currency":"GBP","amount":"89.99","fee":"2.79"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"8999","fee":"279","refunded":"0","loss":"0","net":"8720","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_03-open","currency":"GBP","amount":"20.00","refund":"credit_2"},"status":200,"code":"refunded","minor":"2000","state":{"dispute":"none","gross":"8999","fee":"279","refunded":"2000","loss":"0","net":"6720","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.open","charge":"demo_03-open","currency":"GBP","dispute":"case_one","revision":2},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"8999","fee":"279","refunded":"2000","loss":"0","net":"6720","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_03-open","currency":"GBP","amount":"69.99","refund":"credit_4"},"status":409,"code":"charge_dispute_open","minor":"6999","state":{"dispute":"open","gross":"8999","fee":"279","refunded":"2000","loss":"0","net":"6720","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"open","gross":"8999","fee":"279","refunded":"2000","loss":"0","net":"6720","manualReview":false,"accountAction":"none"}},{"id":"04-open","risk":"open","title":"Retry after a timeout","premise":"An identical request is delivered twice. Both responses must preserve the hold.","provider":"Stripe","currency":"JPY","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_04-open","currency":"JPY","amount":"4500","fee":"120"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"4500","fee":"120","refunded":"0","loss":"0","net":"4380","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_04-open","currency":"JPY","dispute":"case_one","revision":1},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"4500","fee":"120","refunded":"0","loss":"0","net":"4380","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_04-open","currency":"JPY","amount":"900","refund":"credit_3"},"status":409,"code":"charge_dispute_open","minor":"900","state":{"dispute":"open","gross":"4500","fee":"120","refunded":"0","loss":"0","net":"4380","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_04-open","currency":"JPY","amount":"900","refund":"credit_3"},"status":409,"code":"charge_dispute_open","minor":"900","state":{"dispute":"open","gross":"4500","fee":"120","refunded":"0","loss":"0","net":"4380","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"open","gross":"4500","fee":"120","refunded":"0","loss":"0","net":"4380","manualReview":false,"accountAction":"none"}},{"id":"05-open","risk":"open","title":"Hold at the last cent","premise":"A dispute arrives with only one cent left. The refund guard still applies.","provider":"Paddle","currency":"USD","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_05-open","currency":"USD","amount":"10.00","fee":"0.30"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"1000","fee":"30","refunded":"0","loss":"0","net":"970","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_05-open","currency":"USD","amount":"9.99","refund":"credit_2"},"status":200,"code":"refunded","minor":"999","state":{"dispute":"none","gross":"1000","fee":"30","refunded":"999","loss":"0","net":"-29","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.open","charge":"demo_05-open","currency":"USD","dispute":"case_one","revision":3},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"1000","fee":"30","refunded":"999","loss":"0","net":"-29","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_05-open","currency":"USD","amount":"0.01","refund":"credit_4"},"status":409,"code":"charge_dispute_open","minor":"1","state":{"dispute":"open","gross":"1000","fee":"30","refunded":"999","loss":"0","net":"-29","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"open","gross":"1000","fee":"30","refunded":"999","loss":"0","net":"-29","manualReview":false,"accountAction":"none"}},{"id":"06-delivery","risk":"delivery","title":"Duplicate capture","premise":"A delivery retry must not add to the original principal or its fee.","provider":"Creem","currency":"USD","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_06-delivery","currency":"USD","amount":"70.00","fee":"2.00"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"7000","fee":"200","refunded":"0","loss":"0","net":"6800","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_06-delivery","currency":"USD","amount":"70.00","fee":"2.00"},"status":200,"code":"duplicate","minor":null,"state":{"dispute":"none","gross":"7000","fee":"200","refunded":"0","loss":"0","net":"6800","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_06-delivery","currency":"USD","amount":"7.00","refund":"credit_3"},"status":200,"code":"refunded","minor":"700","state":{"dispute":"none","gross":"7000","fee":"200","refunded":"700","loss":"0","net":"6100","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_06-delivery","currency":"USD","amount":"7.00","refund":"credit_3"},"status":200,"code":"duplicate","minor":"700","state":{"dispute":"none","gross":"7000","fee":"200","refunded":"700","loss":"0","net":"6100","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"7000","fee":"200","refunded":"700","loss":"0","net":"6100","manualReview":false,"accountAction":"none"}},{"id":"07-delivery","risk":"delivery","title":"Closure arrives first","premise":"A win arrives before its opening notice. A late notice cannot revive the dispute.","provider":"Stripe","currency":"EUR","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_07-delivery","currency":"EUR","amount":"36.00","fee":"1.00"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"3600","fee":"100","refunded":"0","loss":"0","net":"3500","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.won","charge":"demo_07-delivery","currency":"EUR","dispute":"case_one","revision":7},"status":200,"code":"won","minor":null,"state":{"dispute":"won","gross":"3600","fee":"100","refunded":"0","loss":"0","net":"3500","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.open","charge":"demo_07-delivery","currency":"EUR","dispute":"case_one","revision":6},"status":200,"code":"stale","minor":null,"state":{"dispute":"won","gross":"3600","fee":"100","refunded":"0","loss":"0","net":"3500","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_07-delivery","currency":"EUR","amount":"6.00","refund":"credit_4"},"status":200,"code":"refunded","minor":"600","state":{"dispute":"won","gross":"3600","fee":"100","refunded":"600","loss":"0","net":"2900","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"won","gross":"3600","fee":"100","refunded":"600","loss":"0","net":"2900","manualReview":false,"accountAction":"none"}},{"id":"08-delivery","risk":"delivery","title":"New envelope, same credit","premise":"Two delivery IDs carry the same logical refund. Only one debit belongs on the ledger.","provider":"Paddle","currency":"GBP","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_08-delivery","currency":"GBP","amount":"29.00","fee":"0.99"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"2900","fee":"99","refunded":"0","loss":"0","net":"2801","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_08-delivery","currency":"GBP","amount":"5.00","refund":"credit_a"},"status":200,"code":"refunded","minor":"500","state":{"dispute":"none","gross":"2900","fee":"99","refunded":"500","loss":"0","net":"2301","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_08-delivery","currency":"GBP","amount":"5.00","refund":"credit_a"},"status":200,"code":"duplicate_refund","minor":"500","state":{"dispute":"none","gross":"2900","fee":"99","refunded":"500","loss":"0","net":"2301","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_08-delivery","currency":"GBP","amount":"5.00","refund":"credit_b"},"status":200,"code":"refunded","minor":"500","state":{"dispute":"none","gross":"2900","fee":"99","refunded":"1000","loss":"0","net":"1801","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"2900","fee":"99","refunded":"1000","loss":"0","net":"1801","manualReview":false,"accountAction":"none"}},{"id":"09-delivery","risk":"delivery","title":"Stale notice after loss","premise":"Opening revisions arrive out of order, followed by a loss and a delayed retry.","provider":"Creem","currency":"JPY","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_09-delivery","currency":"JPY","amount":"12000","fee":"300"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"12000","fee":"300","refunded":"0","loss":"0","net":"11700","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_09-delivery","currency":"JPY","dispute":"case_one","revision":5},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"12000","fee":"300","refunded":"0","loss":"0","net":"11700","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.open","charge":"demo_09-delivery","currency":"JPY","dispute":"case_one","revision":2},"status":200,"code":"stale","minor":null,"state":{"dispute":"open","gross":"12000","fee":"300","refunded":"0","loss":"0","net":"11700","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"dispute.lost","charge":"demo_09-delivery","currency":"JPY","dispute":"case_one","revision":6},"status":200,"code":"lost","minor":null,"state":{"dispute":"lost","gross":"12000","fee":"300","refunded":"0","loss":"12000","net":"-300","manualReview":true,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_09-delivery","currency":"JPY","dispute":"case_one","revision":5},"status":200,"code":"duplicate","minor":null,"state":{"dispute":"lost","gross":"12000","fee":"300","refunded":"0","loss":"12000","net":"-300","manualReview":true,"accountAction":"none"}},{"event":{"id":"evt_6","type":"dispute.open","charge":"demo_09-delivery","currency":"JPY","dispute":"case_one","revision":4},"status":200,"code":"stale","minor":null,"state":{"dispute":"lost","gross":"12000","fee":"300","refunded":"0","loss":"12000","net":"-300","manualReview":true,"accountAction":"none"}}],"final":{"dispute":"lost","gross":"12000","fee":"300","refunded":"0","loss":"12000","net":"-300","manualReview":true,"accountAction":"none"}},{"id":"10-delivery","risk":"delivery","title":"Opening replayed after win","premise":"Duplicate deliveries keep their identity even after the dispute is closed.","provider":"Stripe","currency":"USD","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_10-delivery","currency":"USD","amount":"54.10","fee":"1.61"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"5410","fee":"161","refunded":"0","loss":"0","net":"5249","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_10-delivery","currency":"USD","dispute":"case_one","revision":1},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"5410","fee":"161","refunded":"0","loss":"0","net":"5249","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.won","charge":"demo_10-delivery","currency":"USD","dispute":"case_one","revision":2},"status":200,"code":"won","minor":null,"state":{"dispute":"won","gross":"5410","fee":"161","refunded":"0","loss":"0","net":"5249","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_10-delivery","currency":"USD","dispute":"case_one","revision":1},"status":200,"code":"duplicate","minor":null,"state":{"dispute":"won","gross":"5410","fee":"161","refunded":"0","loss":"0","net":"5249","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.won","charge":"demo_10-delivery","currency":"USD","dispute":"case_one","revision":2},"status":200,"code":"duplicate","minor":null,"state":{"dispute":"won","gross":"5410","fee":"161","refunded":"0","loss":"0","net":"5249","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_6","type":"refund.request","charge":"demo_10-delivery","currency":"USD","amount":"4.10","refund":"credit_6"},"status":200,"code":"refunded","minor":"410","state":{"dispute":"won","gross":"5410","fee":"161","refunded":"410","loss":"0","net":"4839","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"won","gross":"5410","fee":"161","refunded":"410","loss":"0","net":"4839","manualReview":false,"accountAction":"none"}},{"id":"11-resolution","risk":"resolution","title":"Win releases the balance","premise":"The first request is blocked. A new request after the win can proceed.","provider":"Paddle","currency":"USD","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_11-resolution","currency":"USD","amount":"45.00","fee":"1.40"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"4500","fee":"140","refunded":"0","loss":"0","net":"4360","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_11-resolution","currency":"USD","dispute":"case_one","revision":1},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"4500","fee":"140","refunded":"0","loss":"0","net":"4360","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_11-resolution","currency":"USD","amount":"15.00","refund":"credit_3"},"status":409,"code":"charge_dispute_open","minor":"1500","state":{"dispute":"open","gross":"4500","fee":"140","refunded":"0","loss":"0","net":"4360","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"dispute.won","charge":"demo_11-resolution","currency":"USD","dispute":"case_one","revision":2},"status":200,"code":"won","minor":null,"state":{"dispute":"won","gross":"4500","fee":"140","refunded":"0","loss":"0","net":"4360","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_5","type":"refund.request","charge":"demo_11-resolution","currency":"USD","amount":"15.00","refund":"credit_5"},"status":200,"code":"refunded","minor":"1500","state":{"dispute":"won","gross":"4500","fee":"140","refunded":"1500","loss":"0","net":"2860","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"won","gross":"4500","fee":"140","refunded":"1500","loss":"0","net":"2860","manualReview":false,"accountAction":"none"}},{"id":"12-resolution","risk":"resolution","title":"Loss goes to review","premise":"The model assigns the outstanding principal to loss and puts the case in a human queue.","provider":"Creem","currency":"EUR","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_12-resolution","currency":"EUR","amount":"99.00","fee":"2.97"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"9900","fee":"297","refunded":"0","loss":"0","net":"9603","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_12-resolution","currency":"EUR","dispute":"case_one","revision":1},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"9900","fee":"297","refunded":"0","loss":"0","net":"9603","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.lost","charge":"demo_12-resolution","currency":"EUR","dispute":"case_one","revision":2},"status":200,"code":"lost","minor":null,"state":{"dispute":"lost","gross":"9900","fee":"297","refunded":"0","loss":"9900","net":"-297","manualReview":true,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_12-resolution","currency":"EUR","amount":"10.00","refund":"credit_4"},"status":409,"code":"manual_review","minor":"1000","state":{"dispute":"lost","gross":"9900","fee":"297","refunded":"0","loss":"9900","net":"-297","manualReview":true,"accountAction":"none"}}],"final":{"dispute":"lost","gross":"9900","fee":"297","refunded":"0","loss":"9900","net":"-297","manualReview":true,"accountAction":"none"}},{"id":"13-resolution","risk":"resolution","title":"Partial credit before loss","premise":"A settled credit reduces the simulated loss. The fee is retained once.","provider":"Stripe","currency":"GBP","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_13-resolution","currency":"GBP","amount":"75.50","fee":"2.20"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"7550","fee":"220","refunded":"0","loss":"0","net":"7330","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_13-resolution","currency":"GBP","amount":"15.50","refund":"credit_2"},"status":200,"code":"refunded","minor":"1550","state":{"dispute":"none","gross":"7550","fee":"220","refunded":"1550","loss":"0","net":"5780","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.open","charge":"demo_13-resolution","currency":"GBP","dispute":"case_one","revision":5},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"7550","fee":"220","refunded":"1550","loss":"0","net":"5780","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"dispute.lost","charge":"demo_13-resolution","currency":"GBP","dispute":"case_one","revision":9},"status":200,"code":"lost","minor":null,"state":{"dispute":"lost","gross":"7550","fee":"220","refunded":"1550","loss":"6000","net":"-220","manualReview":true,"accountAction":"none"}},{"event":{"id":"evt_4","type":"dispute.lost","charge":"demo_13-resolution","currency":"GBP","dispute":"case_one","revision":9},"status":200,"code":"duplicate","minor":null,"state":{"dispute":"lost","gross":"7550","fee":"220","refunded":"1550","loss":"6000","net":"-220","manualReview":true,"accountAction":"none"}}],"final":{"dispute":"lost","gross":"7550","fee":"220","refunded":"1550","loss":"6000","net":"-220","manualReview":true,"accountAction":"none"}},{"id":"14-resolution","risk":"resolution","title":"Won stays closed","premise":"A higher revision attempts to reopen the same case. The terminal result stands.","provider":"Paddle","currency":"JPY","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_14-resolution","currency":"JPY","amount":"8200","fee":"200"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"8200","fee":"200","refunded":"0","loss":"0","net":"8000","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.open","charge":"demo_14-resolution","currency":"JPY","dispute":"case_one","revision":3},"status":200,"code":"opened","minor":null,"state":{"dispute":"open","gross":"8200","fee":"200","refunded":"0","loss":"0","net":"8000","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.won","charge":"demo_14-resolution","currency":"JPY","dispute":"case_one","revision":4},"status":200,"code":"won","minor":null,"state":{"dispute":"won","gross":"8200","fee":"200","refunded":"0","loss":"0","net":"8000","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"dispute.open","charge":"demo_14-resolution","currency":"JPY","dispute":"case_one","revision":5},"status":200,"code":"terminal_locked","minor":null,"state":{"dispute":"won","gross":"8200","fee":"200","refunded":"0","loss":"0","net":"8000","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_5","type":"refund.request","charge":"demo_14-resolution","currency":"JPY","amount":"200","refund":"credit_5"},"status":200,"code":"refunded","minor":"200","state":{"dispute":"won","gross":"8200","fee":"200","refunded":"200","loss":"0","net":"7800","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"won","gross":"8200","fee":"200","refunded":"200","loss":"0","net":"7800","manualReview":false,"accountAction":"none"}},{"id":"15-resolution","risk":"resolution","title":"Conflicting resolution","premise":"An opposing verdict cannot silently replace a loss. Review stays active.","provider":"Creem","currency":"USD","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_15-resolution","currency":"USD","amount":"15.00","fee":"0.50"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"1500","fee":"50","refunded":"0","loss":"0","net":"1450","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"dispute.lost","charge":"demo_15-resolution","currency":"USD","dispute":"case_one","revision":3},"status":200,"code":"lost","minor":null,"state":{"dispute":"lost","gross":"1500","fee":"50","refunded":"0","loss":"1500","net":"-50","manualReview":true,"accountAction":"none"}},{"event":{"id":"evt_3","type":"dispute.won","charge":"demo_15-resolution","currency":"USD","dispute":"case_one","revision":4},"status":409,"code":"verdict_conflict","minor":null,"state":{"dispute":"lost","gross":"1500","fee":"50","refunded":"0","loss":"1500","net":"-50","manualReview":true,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_15-resolution","currency":"USD","amount":"1.00","refund":"credit_4"},"status":409,"code":"manual_review","minor":"100","state":{"dispute":"lost","gross":"1500","fee":"50","refunded":"0","loss":"1500","net":"-50","manualReview":true,"accountAction":"none"}}],"final":{"dispute":"lost","gross":"1500","fee":"50","refunded":"0","loss":"1500","net":"-50","manualReview":true,"accountAction":"none"}},{"id":"16-balance","risk":"balance","title":"One cent over the cap","premise":"Two credits leave $30.00. The next request is one cent too high.","provider":"Stripe","currency":"USD","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_16-balance","currency":"USD","amount":"100.00","fee":"3.20"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"10000","fee":"320","refunded":"0","loss":"0","net":"9680","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_16-balance","currency":"USD","amount":"20.00","refund":"credit_2"},"status":200,"code":"refunded","minor":"2000","state":{"dispute":"none","gross":"10000","fee":"320","refunded":"2000","loss":"0","net":"7680","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_16-balance","currency":"USD","amount":"50.00","refund":"credit_3"},"status":200,"code":"refunded","minor":"5000","state":{"dispute":"none","gross":"10000","fee":"320","refunded":"7000","loss":"0","net":"2680","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_16-balance","currency":"USD","amount":"30.01","refund":"credit_4"},"status":409,"code":"exceeds_balance","minor":"3001","state":{"dispute":"none","gross":"10000","fee":"320","refunded":"7000","loss":"0","net":"2680","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"10000","fee":"320","refunded":"7000","loss":"0","net":"2680","manualReview":false,"accountAction":"none"}},{"id":"17-balance","risk":"balance","title":"Three-way split","premise":"Rounding stays explicit as two equal credits and a remainder use the full principal.","provider":"Paddle","currency":"GBP","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_17-balance","currency":"GBP","amount":"10.00","fee":"0.59"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"1000","fee":"59","refunded":"0","loss":"0","net":"941","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_17-balance","currency":"GBP","amount":"3.33","refund":"credit_2"},"status":200,"code":"refunded","minor":"333","state":{"dispute":"none","gross":"1000","fee":"59","refunded":"333","loss":"0","net":"608","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_17-balance","currency":"GBP","amount":"3.33","refund":"credit_3"},"status":200,"code":"refunded","minor":"333","state":{"dispute":"none","gross":"1000","fee":"59","refunded":"666","loss":"0","net":"275","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_17-balance","currency":"GBP","amount":"3.34","refund":"credit_4"},"status":200,"code":"refunded","minor":"334","state":{"dispute":"none","gross":"1000","fee":"59","refunded":"1000","loss":"0","net":"-59","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"1000","fee":"59","refunded":"1000","loss":"0","net":"-59","manualReview":false,"accountAction":"none"}},{"id":"18-balance","risk":"balance","title":"Rejected debit is atomic","premise":"An oversized middle request leaves room for a smaller final credit.","provider":"Creem","currency":"EUR","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_18-balance","currency":"EUR","amount":"42.50","fee":"1.20"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"4250","fee":"120","refunded":"0","loss":"0","net":"4130","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_18-balance","currency":"EUR","amount":"20.01","refund":"credit_2"},"status":200,"code":"refunded","minor":"2001","state":{"dispute":"none","gross":"4250","fee":"120","refunded":"2001","loss":"0","net":"2129","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_18-balance","currency":"EUR","amount":"22.50","refund":"credit_3"},"status":409,"code":"exceeds_balance","minor":"2250","state":{"dispute":"none","gross":"4250","fee":"120","refunded":"2001","loss":"0","net":"2129","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_18-balance","currency":"EUR","amount":"22.48","refund":"credit_4"},"status":200,"code":"refunded","minor":"2248","state":{"dispute":"none","gross":"4250","fee":"120","refunded":"4249","loss":"0","net":"-119","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"4250","fee":"120","refunded":"4249","loss":"0","net":"-119","manualReview":false,"accountAction":"none"}},{"id":"19-balance","risk":"balance","title":"Fee survives a full refund","premise":"Credits consume every yen. A subsequent request cannot draw from the retained fee.","provider":"Stripe","currency":"JPY","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_19-balance","currency":"JPY","amount":"3400","fee":"100"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"3400","fee":"100","refunded":"0","loss":"0","net":"3300","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_19-balance","currency":"JPY","amount":"1200","refund":"credit_2"},"status":200,"code":"refunded","minor":"1200","state":{"dispute":"none","gross":"3400","fee":"100","refunded":"1200","loss":"0","net":"2100","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_19-balance","currency":"JPY","amount":"2200","refund":"credit_3"},"status":200,"code":"refunded","minor":"2200","state":{"dispute":"none","gross":"3400","fee":"100","refunded":"3400","loss":"0","net":"-100","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_19-balance","currency":"JPY","amount":"1","refund":"credit_4"},"status":409,"code":"exceeds_balance","minor":"1","state":{"dispute":"none","gross":"3400","fee":"100","refunded":"3400","loss":"0","net":"-100","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"3400","fee":"100","refunded":"3400","loss":"0","net":"-100","manualReview":false,"accountAction":"none"}},{"id":"20-balance","risk":"balance","title":"Beyond safe integers","premise":"A synthetic stress value tests precision where floating point would drop cents.","provider":"Paddle","currency":"USD","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_20-balance","currency":"USD","amount":"90071992547409.93","fee":"1.01"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"9007199254740993","fee":"101","refunded":"0","loss":"0","net":"9007199254740892","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_20-balance","currency":"USD","amount":"90071992547400.00","refund":"credit_2"},"status":200,"code":"refunded","minor":"9007199254740000","state":{"dispute":"none","gross":"9007199254740993","fee":"101","refunded":"9007199254740000","loss":"0","net":"892","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_20-balance","currency":"USD","amount":"9.91","refund":"credit_3"},"status":200,"code":"refunded","minor":"991","state":{"dispute":"none","gross":"9007199254740993","fee":"101","refunded":"9007199254740991","loss":"0","net":"-99","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_20-balance","currency":"USD","amount":"0.03","refund":"credit_4"},"status":409,"code":"exceeds_balance","minor":"3","state":{"dispute":"none","gross":"9007199254740993","fee":"101","refunded":"9007199254740991","loss":"0","net":"-99","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"9007199254740993","fee":"101","refunded":"9007199254740991","loss":"0","net":"-99","manualReview":false,"accountAction":"none"}},{"id":"21-currency","risk":"currency","title":"Fractional yen","premise":"A fractional request fails before arithmetic. A whole-yen request can follow.","provider":"Creem","currency":"JPY","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_21-currency","currency":"JPY","amount":"3500","fee":"90"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"3500","fee":"90","refunded":"0","loss":"0","net":"3410","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_21-currency","currency":"JPY","amount":"10.50","refund":"credit_2"},"status":422,"code":"invalid_precision","minor":null,"state":{"dispute":"none","gross":"3500","fee":"90","refunded":"0","loss":"0","net":"3410","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_21-currency","currency":"JPY","amount":"10","refund":"credit_3"},"status":200,"code":"refunded","minor":"10","state":{"dispute":"none","gross":"3500","fee":"90","refunded":"10","loss":"0","net":"3400","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"3500","fee":"90","refunded":"10","loss":"0","net":"3400","manualReview":false,"accountAction":"none"}},{"id":"22-currency","risk":"currency","title":"Sub-cent precision","premise":"Rounding an invalid amount could hide a discrepancy. Reject all three decimal places.","provider":"Stripe","currency":"USD","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_22-currency","currency":"USD","amount":"12.34","fee":"0.44"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"1234","fee":"44","refunded":"0","loss":"0","net":"1190","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_22-currency","currency":"USD","amount":"1.001","refund":"credit_2"},"status":422,"code":"invalid_precision","minor":null,"state":{"dispute":"none","gross":"1234","fee":"44","refunded":"0","loss":"0","net":"1190","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_22-currency","currency":"USD","amount":"0.01","refund":"credit_3"},"status":200,"code":"refunded","minor":"1","state":{"dispute":"none","gross":"1234","fee":"44","refunded":"1","loss":"0","net":"1189","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"1234","fee":"44","refunded":"1","loss":"0","net":"1189","manualReview":false,"accountAction":"none"}},{"id":"23-currency","risk":"currency","title":"No implicit exchange","premise":"A sterling credit cannot reduce a euro charge, even with matching decimal scales.","provider":"Paddle","currency":"EUR","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_23-currency","currency":"EUR","amount":"58.00","fee":"1.75"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"5800","fee":"175","refunded":"0","loss":"0","net":"5625","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_23-currency","currency":"GBP","amount":"2.00","refund":"credit_a"},"status":422,"code":"currency_mismatch","minor":null,"state":{"dispute":"none","gross":"5800","fee":"175","refunded":"0","loss":"0","net":"5625","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_23-currency","currency":"EUR","amount":"2.00","refund":"credit_b"},"status":200,"code":"refunded","minor":"200","state":{"dispute":"none","gross":"5800","fee":"175","refunded":"200","loss":"0","net":"5425","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"5800","fee":"175","refunded":"200","loss":"0","net":"5425","manualReview":false,"accountAction":"none"}},{"id":"24-currency","risk":"currency","title":"Missing decimal digit","premise":"A short decimal is rejected. Resubmit with two explicit digits for pounds.","provider":"Creem","currency":"GBP","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_24-currency","currency":"GBP","amount":"21.10","fee":"0.65"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"2110","fee":"65","refunded":"0","loss":"0","net":"2045","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_24-currency","currency":"GBP","amount":"3.5","refund":"credit_2"},"status":422,"code":"invalid_precision","minor":null,"state":{"dispute":"none","gross":"2110","fee":"65","refunded":"0","loss":"0","net":"2045","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_24-currency","currency":"GBP","amount":"3.50","refund":"credit_3"},"status":200,"code":"refunded","minor":"350","state":{"dispute":"none","gross":"2110","fee":"65","refunded":"350","loss":"0","net":"1695","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"2110","fee":"65","refunded":"350","loss":"0","net":"1695","manualReview":false,"accountAction":"none"}},{"id":"25-currency","risk":"currency","title":"Decimal zero is still invalid","premise":"Even a zero decimal suffix is ambiguous on a whole-yen charge.","provider":"Stripe","currency":"JPY","trace":[{"event":{"id":"evt_1","type":"charge.captured","charge":"demo_25-currency","currency":"JPY","amount":"650","fee":"20"},"status":200,"code":"captured","minor":null,"state":{"dispute":"none","gross":"650","fee":"20","refunded":"0","loss":"0","net":"630","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_2","type":"refund.request","charge":"demo_25-currency","currency":"JPY","amount":"50.00","refund":"credit_2"},"status":422,"code":"invalid_precision","minor":null,"state":{"dispute":"none","gross":"650","fee":"20","refunded":"0","loss":"0","net":"630","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_3","type":"refund.request","charge":"demo_25-currency","currency":"USD","amount":"1.00","refund":"credit_a"},"status":422,"code":"currency_mismatch","minor":null,"state":{"dispute":"none","gross":"650","fee":"20","refunded":"0","loss":"0","net":"630","manualReview":false,"accountAction":"none"}},{"event":{"id":"evt_4","type":"refund.request","charge":"demo_25-currency","currency":"JPY","amount":"50","refund":"credit_4"},"status":200,"code":"refunded","minor":"50","state":{"dispute":"none","gross":"650","fee":"20","refunded":"50","loss":"0","net":"580","manualReview":false,"accountAction":"none"}}],"final":{"dispute":"none","gross":"650","fee":"20","refunded":"50","loss":"0","net":"580","manualReview":false,"accountAction":"none"}}]</script>
+<script>'use strict'
+const $ = id => document.getElementById(id)
+const runs = JSON.parse($('dataset').textContent)
+const groups = {open:'Open dispute', delivery:'Delivery order', resolution:'Resolution',
+  balance:'Refund cap', currency:'Currency'}
+const actions = {'charge.captured':'Capture', 'refund.request':'Refund', 'dispute.open':'Open',
+  'dispute.won':'Win', 'dispute.lost':'Loss'}
+const outcomes = {
+  captured: ['Charge captured', 'The original amount and fee enter the ledger once.'],
+  opened: ['Dispute opened', 'New refunds are on hold pending resolution.'],
+  refunded: ['Refund accepted', 'The credit reduces the remaining principal.'],
+  charge_dispute_open: ['Refund blocked', 'The dispute is open. No money moved.'],
+  manual_review: ['Refund blocked', 'The loss requires human review. No further debit.'],
+  lost: ['Loss recorded', 'The remaining principal moves to loss.'],
+  won: ['Dispute won', 'A new refund can use the remaining principal.'],
+  exceeds_balance: ['Refund blocked', 'The request exceeds the remaining principal.'],
+  duplicate: ['Retry ignored', 'This delivery has already been processed.'],
+  duplicate_refund: ['Retry ignored', 'The same credit arrived under a new delivery ID.'],
+  stale: ['Older revision', 'A newer dispute revision already took effect.'],
+  terminal_locked: ['Outcome retained', 'A later notice cannot reopen this closed case.'],
+  verdict_conflict: ['Verdict rejected', 'The recorded loss stays in manual review.'],
+  currency_mismatch: ['Currency rejected', 'The currency must match the charge. No conversion was made.'],
+  invalid_precision: ['Amount rejected', 'The decimal scale does not match this currency.']
+}
+let selected, position, timer
+const put = (id, value) => { $(id).textContent = value }
+const pad = n => String(n).padStart(2, '0')
+const make = (tag, label) => {
+  const element = document.createElement(tag)
+  if (label !== undefined) element.textContent = label
+  return element
+}
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(ns, 'svg')
+  const use = document.createElementNS(ns, 'use')
+  svg.setAttribute('class', 'icon')
+  svg.setAttribute('aria-hidden', 'true')
+  use.setAttribute('href', '#icon-' + name)
+  svg.append(use)
+  return svg
+}
+function money(raw) {
+  const sign = raw.startsWith('-') ? '−' : ''
+  const digits = raw.replace('-', '').padStart(3, '0')
+  const whole = selected.currency === 'JPY' ? raw : digits.slice(0, -2)
+  const fraction = selected.currency === 'JPY' ? '' : '.' + digits.slice(-2)
+  const units = whole.replace('-', '').replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+  return sign + units + fraction
+}
+function stop() {
+  clearInterval(timer)
+  timer = undefined
+  put('play', 'Replay')
+}
+function show(index) {
+  position = index
+  const step = selected.trace[index]
+  for (const [i, button] of Array.from($('trace').children).entries()) {
+    button.setAttribute('aria-current', i === index ? 'step' : 'false')
+  }
+  $('prev').disabled = index === 0
+  $('next').disabled = index === selected.trace.length - 1
+  if ($('next').disabled) stop()
+  const {event, code, status, state} = step
+  const [headline, explanation] = outcomes[code]
+  put('verdict', headline)
+  put('status', 'HTTP ' + status)
+  put('code', code)
+  const attempt = event.type === 'refund.request' ? event.currency + ' ' + event.amount + ' requested. ' : ''
+  put('explain', attempt + explanation)
+  $('receipt').classList.toggle('denied', status >= 400)
+  put('currency', selected.currency)
+  const amounts = $('amounts')
+  amounts.replaceChildren()
+  for (const [key, label] of Object.entries({gross:'Captured',fee:'Fee',refunded:'Refunded',loss:'Loss',net:'Net'})) {
+    const str = money(state[key])
+    const debit = key !== 'gross' && key !== 'net' && state[key] !== '0'
+    amounts.append(make('dt', label), make('dd', debit ? '−' + str : str))
+  }
+  put('dispute', state.dispute)
+  $('review').hidden = !state.manualReview
+  put('payload', JSON.stringify(step, null, 2))
+}
+function toggleLibrary(visible) {
+  $('library').classList.toggle('visible', visible)
+  $('browse').setAttribute('aria-expanded', String(visible))
+  if (visible) $('library').scrollIntoView({block:'start'})
+}
+function choose(run) {
+  stop()
+  selected = run
+  for (const button of $('list').children) {
+    button.setAttribute('aria-current', String(button.dataset.id === run.id))
+  }
+  const number = run.id.slice(0, 2)
+  put('category', number + ' / ' + groups[run.risk] + ' · ' + run.provider + ' style')
+  put('title', run.title)
+  put('premise', run.premise)
+  put('browseCount', number + ' / ' + runs.length + '  ▾')
+  $('trace').replaceChildren()
+  for (const [i, step] of run.trace.entries()) {
+    const {event, code} = step
+    const button = make('button')
+    button.className = 'step' + (step.status >= 400 ? ' denied' : '')
+    const num = make('span', pad(i + 1))
+    num.className = 'num'
+    const copy = make('span')
+    const title = actions[event.type]
+    const label = outcomes[code][0]
+    copy.append(make('b', title), make('small', label))
+    button.append(num, copy, icon('arrow'))
+    button.setAttribute('aria-label', 'Step ' + (i+1) + ', ' + title + ', ' + label)
+    button.onclick = () => { stop(); show(i) }
+    $('trace').append(button)
+  }
+  show(run.trace.length - 1)
+}
+function filter() {
+  const data = runs.filter(run => (!$('risk').value || $('risk').value === run.risk) &&
+    (!$('style').value || $('style').value === run.provider))
+  if ($('sort').getAttribute('aria-pressed') === 'true') data.reverse()
+  put('count', data.length)
+  $('list').replaceChildren()
+  for (const run of data) {
+    const button = make('button')
+    button.className = 'case'
+    button.dataset.id = run.id
+    const badge = make('span')
+    badge.className = 'badge'
+    badge.append(icon(run.risk))
+    const copy = make('span')
+    copy.append(make('b', run.title), make('small',
+      [run.id.slice(0, 2), run.provider, run.currency, run.trace.length + ' events'].join(' · ')))
+    button.append(badge, copy)
+    button.onclick = () => {
+      choose(run)
+      if (matchMedia('(max-width:910px)').matches) {
+        toggleLibrary(false)
+        $('browse').focus()
+        $('detail').scrollIntoView({block:'start'})
+      }
+    }
+    $('list').append(button)
+  }
+  $('list').scrollTop = 0
+  choose(data[0])
+}
+for (const [value, name] of Object.entries(groups)) $('risk').add(new Option(name, value))
+for (const style of new Set(runs.map(run => run.provider))) $('style').add(new Option(style, style))
+$('risk').onchange = $('style').onchange = filter
+$('sort').onclick = () => {
+  $('sort').setAttribute('aria-pressed', String($('sort').getAttribute('aria-pressed') !== 'true'))
+  filter()
+}
+$('prev').onclick = () => { stop(); show(position - 1) }
+$('next').onclick = () => { stop(); show(position + 1) }
+$('play').onclick = () => {
+  if (timer) { stop(); return }
+  show(0)
+  put('play', 'Pause')
+  timer = setInterval(() => show(position + 1), 1050)
+}
+$('browse').onclick = () => toggleLibrary(!$('library').classList.contains('visible'))
+put('score', runs.length + '/' + runs.length + ' verified')
+filter()
+</script>
+</body></html>

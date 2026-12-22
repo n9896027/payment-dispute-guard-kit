@@ -1,0 +1,49 @@
+{
+  "id": "15-resolution",
+  "risk": "resolution",
+  "provider": "Creem",
+  "title": "Conflicting resolution",
+  "premise": "An opposing verdict cannot silently replace a loss. Review stays active.",
+  "events": [
+    {
+      "id": "evt_1",
+      "eventType": "charge.captured",
+      "object": {
+        "charge": "demo_15-resolution",
+        "currency": "USD",
+        "amount": "15.00",
+        "fee": "0.50"
+      }
+    },
+    {
+      "id": "evt_2",
+      "eventType": "dispute.lost",
+      "object": {
+        "charge": "demo_15-resolution",
+        "currency": "USD",
+        "dispute": "case_one",
+        "revision": 3
+      }
+    },
+    {
+      "id": "evt_3",
+      "eventType": "dispute.won",
+      "object": {
+        "charge": "demo_15-resolution",
+        "currency": "USD",
+        "dispute": "case_one",
+        "revision": 4
+      }
+    },
+    {
+      "id": "evt_4",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_15-resolution",
+        "currency": "USD",
+        "amount": "1.00",
+        "refund": "credit_4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "04-open",
+  "risk": "open",
+  "provider": "Stripe",
+  "title": "Retry after a timeout",
+  "premise": "An identical request is delivered twice. Both responses must preserve the hold.",
+  "events": [
+    {
+      "id": "evt_1",
+      "type": "charge.captured",
+      "data": {
+        "object": {
+          "charge": "demo_04-open",
+          "currency": "JPY",
+          "amount": "4500",
+          "fee": "120"
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "dispute.open",
+      "data": {
+        "object": {
+          "charge": "demo_04-open",
+          "currency": "JPY",
+          "dispute": "case_one",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_04-open",
+          "currency": "JPY",
+          "amount": "900",
+          "refund": "credit_3"
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_04-open",
+          "currency": "JPY",
+          "amount": "900",
+          "refund": "credit_3"
+        }
+      }
+    }
+  ]
+}

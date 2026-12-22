@@ -1,0 +1,59 @@
+{
+  "id": "11-resolution",
+  "risk": "resolution",
+  "provider": "Paddle",
+  "title": "Win releases the balance",
+  "premise": "The first request is blocked. A new request after the win can proceed.",
+  "events": [
+    {
+      "event_id": "evt_1",
+      "event_type": "charge.captured",
+      "data": {
+        "charge": "demo_11-resolution",
+        "currency": "USD",
+        "amount": "45.00",
+        "fee": "1.40"
+      }
+    },
+    {
+      "event_id": "evt_2",
+      "event_type": "dispute.open",
+      "data": {
+        "charge": "demo_11-resolution",
+        "currency": "USD",
+        "dispute": "case_one",
+        "revision": 1
+      }
+    },
+    {
+      "event_id": "evt_3",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_11-resolution",
+        "currency": "USD",
+        "amount": "15.00",
+        "refund": "credit_3"
+      }
+    },
+    {
+      "event_id": "evt_4",
+      "event_type": "dispute.won",
+      "data": {
+        "charge": "demo_11-resolution",
+        "currency": "USD",
+        "dispute": "case_one",
+        "revision": 2
+      }
+    },
+    {
+      "event_id": "evt_5",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_11-resolution",
+        "currency": "USD",
+        "amount": "15.00",
+        "refund": "credit_5"
+      }
+    }
+  ]
+}

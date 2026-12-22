@@ -1,0 +1,59 @@
+{
+  "id": "14-resolution",
+  "risk": "resolution",
+  "provider": "Paddle",
+  "title": "Won stays closed",
+  "premise": "A higher revision attempts to reopen the same case. The terminal result stands.",
+  "events": [
+    {
+      "event_id": "evt_1",
+      "event_type": "charge.captured",
+      "data": {
+        "charge": "demo_14-resolution",
+        "currency": "JPY",
+        "amount": "8200",
+        "fee": "200"
+      }
+    },
+    {
+      "event_id": "evt_2",
+      "event_type": "dispute.open",
+      "data": {
+        "charge": "demo_14-resolution",
+        "currency": "JPY",
+        "dispute": "case_one",
+        "revision": 3
+      }
+    },
+    {
+      "event_id": "evt_3",
+      "event_type": "dispute.won",
+      "data": {
+        "charge": "demo_14-resolution",
+        "currency": "JPY",
+        "dispute": "case_one",
+        "revision": 4
+      }
+    },
+    {
+      "event_id": "evt_4",
+      "event_type": "dispute.open",
+      "data": {
+        "charge": "demo_14-resolution",
+        "currency": "JPY",
+        "dispute": "case_one",
+        "revision": 5
+      }
+    },
+    {
+      "event_id": "evt_5",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_14-resolution",
+        "currency": "JPY",
+        "amount": "200",
+        "refund": "credit_5"
+      }
+    }
+  ]
+}

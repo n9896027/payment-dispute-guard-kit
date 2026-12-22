@@ -1,0 +1,57 @@
+{
+  "name": "dispute-guard-offline",
+  "headless": true,
+  "views": [
+    {
+      "width": 375,
+      "height": 812,
+      "cases": 25,
+      "filters": 15,
+      "steps": 102,
+      "overflow": 0,
+      "minTarget": 44,
+      "han": 0,
+      "clipped": 0,
+      "snapshots": [
+        {
+          "file": "evidence/375-hold.png",
+          "purple": 0,
+          "dark": 51874
+        },
+        {
+          "file": "evidence/375-review.png",
+          "purple": 0,
+          "dark": 51727
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "cases": 25,
+      "filters": 15,
+      "steps": 102,
+      "overflow": 0,
+      "minTarget": 44,
+      "han": 0,
+      "clipped": 0,
+      "snapshots": [
+        {
+          "file": "evidence/1440-hold.png",
+          "purple": 0,
+          "dark": 184322
+        },
+        {
+          "file": "evidence/1440-review.png",
+          "purple": 0,
+          "dark": 184962
+        }
+      ]
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "chromium": "159.0.8154.6",
+  "browserClosed": true,
+  "portAfterClose": "ECONNREFUSED"
+}

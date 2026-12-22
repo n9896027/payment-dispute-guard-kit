@@ -1,0 +1,49 @@
+{
+  "id": "20-balance",
+  "risk": "balance",
+  "provider": "Paddle",
+  "title": "Beyond safe integers",
+  "premise": "A synthetic stress value tests precision where floating point would drop cents.",
+  "events": [
+    {
+      "event_id": "evt_1",
+      "event_type": "charge.captured",
+      "data": {
+        "charge": "demo_20-balance",
+        "currency": "USD",
+        "amount": "90071992547409.93",
+        "fee": "1.01"
+      }
+    },
+    {
+      "event_id": "evt_2",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_20-balance",
+        "currency": "USD",
+        "amount": "90071992547400.00",
+        "refund": "credit_2"
+      }
+    },
+    {
+      "event_id": "evt_3",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_20-balance",
+        "currency": "USD",
+        "amount": "9.91",
+        "refund": "credit_3"
+      }
+    },
+    {
+      "event_id": "evt_4",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_20-balance",
+        "currency": "USD",
+        "amount": "0.03",
+        "refund": "credit_4"
+      }
+    }
+  ]
+}

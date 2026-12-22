@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dispute Guard · Replay lab</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="icon-guard" viewBox="0 0 32 32"><path d="M16 2 29 7v8q0 9-13 15Q3 24 3 15V7Z" fill="currentColor"/><path d="m9 15 5 5 9-10" fill="none" stroke="#d2ffce" stroke-width="3"/></symbol>
+<symbol id="icon-open" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="icon-delivery" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-3l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 3l-2-3m0 6v-6h6"/></symbol>
+<symbol id="icon-resolution" viewBox="0 0 24 24"><path d="M3 5h18M12 3v18m-6 0h12M6 5l-4 9h8L6 5m12 0-4 9h8l-4-9"/></symbol>
+<symbol id="icon-balance" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11m4-5h4"/></symbol>
+<symbol id="icon-currency" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18"/></symbol>
+<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="icon-sort" viewBox="0 0 24 24"><path d="M7 20V4l-4 4m14-4v16l4-4M3 8l4-4 4 4m2 8 4 4"/></symbol>
+<symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</defs></svg>
+<header><div class="wrap bar"><div class="brand"><svg aria-hidden="true"><use href="#icon-guard"/></svg>Dispute Guard</div>
+<span class="separator">/</span><span class="subbrand">Replay lab</span>
+<span class="offline"><i></i>Offline</span><span class="verified"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span id="score"></span></span></div></header>
+<main class="wrap">
+<aside id="library">
+<div class="libraryTop"><h2>Scenarios <span id="count"></span></h2><button class="square" aria-label="Reverse scenario order" title="Reverse scenario order" id="sort" aria-pressed="false"><svg class="icon"><use href="#icon-sort"/></svg></button></div>
+<div class="filters">
+<label><select aria-label="Filter by risk" id="risk"><option value="">All risks</option></select></label>
+<label><select aria-label="Filter by style" id="style"><option value="">All styles</option></select></label>
+</div>
+<div id="list" aria-label="Scenario library"></div>
+</aside>
+<section id="detail" aria-label="Selected scenario">
+<button id="browse" aria-expanded="false" aria-controls="library">Browse scenarios<span id="browseCount"></span></button>
+<div class="hero">
+<svg class="art" viewBox="0 0 300 210" aria-hidden="true">
+<defs>
+<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#99d5b7" opacity=".45"/></pattern>
+<linearGradient id="card" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#42887c"/><stop offset="1" stop-color="#9bd3a4"/></linearGradient>
+<linearGradient id="face" x2=".6" y2="1"><stop stop-color="#fdffeb"/><stop offset="1" stop-color="#b2edb2"/></linearGradient>
+</defs>
+<path fill="url(#dots)" d="M0 0h300v210H0z"/>
+<g transform="translate(39 9)" stroke-linejoin="round">
+<path d="m1 130 91-50 122 58-91 50z" fill="#102e2b" stroke="#629b89"/>
+<path d="m1 111 91-50 122 58v8l-91 50L1 119Z" fill="#25574f" stroke="#9ad7ae"/>
+<path d="m1 111 91-50 122 58-91 50z" fill="url(#card)"/>
+<path d="m7 86 91-50 122 58v8l-91 50L7 94Z" fill="#29836a" stroke="#a5f0bc"/>
+<path d="m7 86 91-50 122 58-91 50z" fill="url(#face)"/>
+<path stroke="#459677" stroke-width="5" d="m37 85 47-25m-30 33 31-17m-16 24 41-22m-24 30 24-13"/>
+<path d="m107 114 26-14 23 11-26 15z" fill="#63bf8f"/>
+<path d="m127 34 54-29 43 20v30q0 39-47 73-50-2-50-53Z" fill="#194a40" stroke="#8ccfa4"/>
+<path d="m137 39 49-28 46 17v30q0 42-46 73-49-3-49-50Z" fill="url(#face)" stroke="#ebffe0" stroke-width="2"/>
+<path d="m146 45 40-23 37 13v24q0 36-39 62-38-3-38-42Z" fill="#196253"/>
+<path d="m163 73 15 11 28-39" stroke="#ccffae" stroke-width="8" fill="none"/>
+</g></svg>
+<div class="heroCopy"><div class="eyebrow" id="category"></div><h1 id="title"></h1><p id="premise"></p></div>
+</div>
+<div class="traceHead"><h2>Event trace</h2><div class="controls">
+<button class="square" id="prev" aria-label="Previous event"><svg class="icon back"><use href="#icon-arrow"/></svg></button>
+<button id="play">Replay</button><button class="square" id="next" aria-label="Next event"><svg class="icon"><use href="#icon-arrow"/></svg></button>
+</div></div>
+<div class="workbench">
+<div id="trace" aria-label="Delivery order"></div>
+<div class="panel" aria-live="polite">
+<div id="receipt"><div class="line"><b id="verdict"></b><code id="status"></code></div>
+<code id="code"></code><p id="explain"></p></div>
+<div class="ledger"><div class="line"><h3>Ledger</h3><span id="currency"></span></div>
+<dl id="amounts"></dl><div class="line state"><span>Dispute</span><b id="dispute"></b></div>
+<p id="review">Manual review required. No account action.</p></div>
+</div></div>
+<details><summary>Normalized event and decision</summary><pre id="payload"></pre></details>
+<footer>Synthetic events only. All decisions are simulated locally.</footer>
+</section>
+</main>
+<script id="dataset" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

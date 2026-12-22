@@ -1,0 +1,504 @@
+{
+  "01-open": {
+    "provider": "Stripe",
+    "currency": "USD",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "opened", null],
+      [409, "charge_dispute_open", "4200"]
+    ],
+    "final": {
+      "dispute": "open",
+      "gross": "12000",
+      "fee": "360",
+      "refunded": "0",
+      "loss": "0",
+      "net": "11640",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "02-open": {
+    "provider": "Paddle",
+    "currency": "EUR",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "opened", null],
+      [409, "charge_dispute_open", "6500"],
+      [409, "charge_dispute_open", "500"]
+    ],
+    "final": {
+      "dispute": "open",
+      "gross": "6500",
+      "fee": "225",
+      "refunded": "0",
+      "loss": "0",
+      "net": "6275",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "03-open": {
+    "provider": "Creem",
+    "currency": "GBP",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "refunded", "2000"],
+      [200, "opened", null],
+      [409, "charge_dispute_open", "6999"]
+    ],
+    "final": {
+      "dispute": "open",
+      "gross": "8999",
+      "fee": "279",
+      "refunded": "2000",
+      "loss": "0",
+      "net": "6720",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "04-open": {
+    "provider": "Stripe",
+    "currency": "JPY",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "opened", null],
+      [409, "charge_dispute_open", "900"],
+      [409, "charge_dispute_open", "900"]
+    ],
+    "final": {
+      "dispute": "open",
+      "gross": "4500",
+      "fee": "120",
+      "refunded": "0",
+      "loss": "0",
+      "net": "4380",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "05-open": {
+    "provider": "Paddle",
+    "currency": "USD",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "refunded", "999"],
+      [200, "opened", null],
+      [409, "charge_dispute_open", "1"]
+    ],
+    "final": {
+      "dispute": "open",
+      "gross": "1000",
+      "fee": "30",
+      "refunded": "999",
+      "loss": "0",
+      "net": "-29",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "06-delivery": {
+    "provider": "Creem",
+    "currency": "USD",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "duplicate", null],
+      [200, "refunded", "700"],
+      [200, "duplicate", "700"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "7000",
+      "fee": "200",
+      "refunded": "700",
+      "loss": "0",
+      "net": "6100",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "07-delivery": {
+    "provider": "Stripe",
+    "currency": "EUR",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "won", null],
+      [200, "stale", null],
+      [200, "refunded", "600"]
+    ],
+    "final": {
+      "dispute": "won",
+      "gross": "3600",
+      "fee": "100",
+      "refunded": "600",
+      "loss": "0",
+      "net": "2900",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "08-delivery": {
+    "provider": "Paddle",
+    "currency": "GBP",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "refunded", "500"],
+      [200, "duplicate_refund", "500"],
+      [200, "refunded", "500"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "2900",
+      "fee": "99",
+      "refunded": "1000",
+      "loss": "0",
+      "net": "1801",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "09-delivery": {
+    "provider": "Creem",
+    "currency": "JPY",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "opened", null],
+      [200, "stale", null],
+      [200, "lost", null],
+      [200, "duplicate", null],
+      [200, "stale", null]
+    ],
+    "final": {
+      "dispute": "lost",
+      "gross": "12000",
+      "fee": "300",
+      "refunded": "0",
+      "loss": "12000",
+      "net": "-300",
+      "manualReview": true,
+      "accountAction": "none"
+    }
+  },
+  "10-delivery": {
+    "provider": "Stripe",
+    "currency": "USD",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "opened", null],
+      [200, "won", null],
+      [200, "duplicate", null],
+      [200, "duplicate", null],
+      [200, "refunded", "410"]
+    ],
+    "final": {
+      "dispute": "won",
+      "gross": "5410",
+      "fee": "161",
+      "refunded": "410",
+      "loss": "0",
+      "net": "4839",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "11-resolution": {
+    "provider": "Paddle",
+    "currency": "USD",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "opened", null],
+      [409, "charge_dispute_open", "1500"],
+      [200, "won", null],
+      [200, "refunded", "1500"]
+    ],
+    "final": {
+      "dispute": "won",
+      "gross": "4500",
+      "fee": "140",
+      "refunded": "1500",
+      "loss": "0",
+      "net": "2860",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "12-resolution": {
+    "provider": "Creem",
+    "currency": "EUR",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "opened", null],
+      [200, "lost", null],
+      [409, "manual_review", "1000"]
+    ],
+    "final": {
+      "dispute": "lost",
+      "gross": "9900",
+      "fee": "297",
+      "refunded": "0",
+      "loss": "9900",
+      "net": "-297",
+      "manualReview": true,
+      "accountAction": "none"
+    }
+  },
+  "13-resolution": {
+    "provider": "Stripe",
+    "currency": "GBP",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "refunded", "1550"],
+      [200, "opened", null],
+      [200, "lost", null],
+      [200, "duplicate", null]
+    ],
+    "final": {
+      "dispute": "lost",
+      "gross": "7550",
+      "fee": "220",
+      "refunded": "1550",
+      "loss": "6000",
+      "net": "-220",
+      "manualReview": true,
+      "accountAction": "none"
+    }
+  },
+  "14-resolution": {
+    "provider": "Paddle",
+    "currency": "JPY",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "opened", null],
+      [200, "won", null],
+      [200, "terminal_locked", null],
+      [200, "refunded", "200"]
+    ],
+    "final": {
+      "dispute": "won",
+      "gross": "8200",
+      "fee": "200",
+      "refunded": "200",
+      "loss": "0",
+      "net": "7800",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "15-resolution": {
+    "provider": "Creem",
+    "currency": "USD",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "lost", null],
+      [409, "verdict_conflict", null],
+      [409, "manual_review", "100"]
+    ],
+    "final": {
+      "dispute": "lost",
+      "gross": "1500",
+      "fee": "50",
+      "refunded": "0",
+      "loss": "1500",
+      "net": "-50",
+      "manualReview": true,
+      "accountAction": "none"
+    }
+  },
+  "16-balance": {
+    "provider": "Stripe",
+    "currency": "USD",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "refunded", "2000"],
+      [200, "refunded", "5000"],
+      [409, "exceeds_balance", "3001"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "10000",
+      "fee": "320",
+      "refunded": "7000",
+      "loss": "0",
+      "net": "2680",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "17-balance": {
+    "provider": "Paddle",
+    "currency": "GBP",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "refunded", "333"],
+      [200, "refunded", "333"],
+      [200, "refunded", "334"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "1000",
+      "fee": "59",
+      "refunded": "1000",
+      "loss": "0",
+      "net": "-59",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "18-balance": {
+    "provider": "Creem",
+    "currency": "EUR",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "refunded", "2001"],
+      [409, "exceeds_balance", "2250"],
+      [200, "refunded", "2248"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "4250",
+      "fee": "120",
+      "refunded": "4249",
+      "loss": "0",
+      "net": "-119",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "19-balance": {
+    "provider": "Stripe",
+    "currency": "JPY",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "refunded", "1200"],
+      [200, "refunded", "2200"],
+      [409, "exceeds_balance", "1"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "3400",
+      "fee": "100",
+      "refunded": "3400",
+      "loss": "0",
+      "net": "-100",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "20-balance": {
+    "provider": "Paddle",
+    "currency": "USD",
+    "deliveries": [
+      [200, "captured", null],
+      [200, "refunded", "9007199254740000"],
+      [200, "refunded", "991"],
+      [409, "exceeds_balance", "3"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "9007199254740993",
+      "fee": "101",
+      "refunded": "9007199254740991",
+      "loss": "0",
+      "net": "-99",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "21-currency": {
+    "provider": "Creem",
+    "currency": "JPY",
+    "deliveries": [
+      [200, "captured", null],
+      [422, "invalid_precision", null],
+      [200, "refunded", "10"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "3500",
+      "fee": "90",
+      "refunded": "10",
+      "loss": "0",
+      "net": "3400",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "22-currency": {
+    "provider": "Stripe",
+    "currency": "USD",
+    "deliveries": [
+      [200, "captured", null],
+      [422, "invalid_precision", null],
+      [200, "refunded", "1"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "1234",
+      "fee": "44",
+      "refunded": "1",
+      "loss": "0",
+      "net": "1189",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "23-currency": {
+    "provider": "Paddle",
+    "currency": "EUR",
+    "deliveries": [
+      [200, "captured", null],
+      [422, "currency_mismatch", null],
+      [200, "refunded", "200"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "5800",
+      "fee": "175",
+      "refunded": "200",
+      "loss": "0",
+      "net": "5425",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "24-currency": {
+    "provider": "Creem",
+    "currency": "GBP",
+    "deliveries": [
+      [200, "captured", null],
+      [422, "invalid_precision", null],
+      [200, "refunded", "350"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "2110",
+      "fee": "65",
+      "refunded": "350",
+      "loss": "0",
+      "net": "1695",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  },
+  "25-currency": {
+    "provider": "Stripe",
+    "currency": "JPY",
+    "deliveries": [
+      [200, "captured", null],
+      [422, "invalid_precision", null],
+      [422, "currency_mismatch", null],
+      [200, "refunded", "50"]
+    ],
+    "final": {
+      "dispute": "none",
+      "gross": "650",
+      "fee": "20",
+      "refunded": "50",
+      "loss": "0",
+      "net": "580",
+      "manualReview": false,
+      "accountAction": "none"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "13-resolution",
+  "risk": "resolution",
+  "provider": "Stripe",
+  "title": "Partial credit before loss",
+  "premise": "A settled credit reduces the simulated loss. The fee is retained once.",
+  "events": [
+    {
+      "id": "evt_1",
+      "type": "charge.captured",
+      "data": {
+        "object": {
+          "charge": "demo_13-resolution",
+          "currency": "GBP",
+          "amount": "75.50",
+          "fee": "2.20"
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_13-resolution",
+          "currency": "GBP",
+          "amount": "15.50",
+          "refund": "credit_2"
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "dispute.open",
+      "data": {
+        "object": {
+          "charge": "demo_13-resolution",
+          "currency": "GBP",
+          "dispute": "case_one",
+          "revision": 5
+        }
+      }
+    },
+    {
+      "id": "evt_4",
+      "type": "dispute.lost",
+      "data": {
+        "object": {
+          "charge": "demo_13-resolution",
+          "currency": "GBP",
+          "dispute": "case_one",
+          "revision": 9
+        }
+      }
+    },
+    {
+      "id": "evt_4",
+      "type": "dispute.lost",
+      "data": {
+        "object": {
+          "charge": "demo_13-resolution",
+          "currency": "GBP",
+          "dispute": "case_one",
+          "revision": 9
+        }
+      }
+    }
+  ]
+}

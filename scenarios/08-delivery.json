@@ -1,0 +1,49 @@
+{
+  "id": "08-delivery",
+  "risk": "delivery",
+  "provider": "Paddle",
+  "title": "New envelope, same credit",
+  "premise": "Two delivery IDs carry the same logical refund. Only one debit belongs on the ledger.",
+  "events": [
+    {
+      "event_id": "evt_1",
+      "event_type": "charge.captured",
+      "data": {
+        "charge": "demo_08-delivery",
+        "currency": "GBP",
+        "amount": "29.00",
+        "fee": "0.99"
+      }
+    },
+    {
+      "event_id": "evt_2",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_08-delivery",
+        "currency": "GBP",
+        "amount": "5.00",
+        "refund": "credit_a"
+      }
+    },
+    {
+      "event_id": "evt_3",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_08-delivery",
+        "currency": "GBP",
+        "amount": "5.00",
+        "refund": "credit_a"
+      }
+    },
+    {
+      "event_id": "evt_4",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_08-delivery",
+        "currency": "GBP",
+        "amount": "5.00",
+        "refund": "credit_b"
+      }
+    }
+  ]
+}

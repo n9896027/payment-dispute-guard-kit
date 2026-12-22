@@ -1,0 +1,57 @@
+{
+  "id": "07-delivery",
+  "risk": "delivery",
+  "provider": "Stripe",
+  "title": "Closure arrives first",
+  "premise": "A win arrives before its opening notice. A late notice cannot revive the dispute.",
+  "events": [
+    {
+      "id": "evt_1",
+      "type": "charge.captured",
+      "data": {
+        "object": {
+          "charge": "demo_07-delivery",
+          "currency": "EUR",
+          "amount": "36.00",
+          "fee": "1.00"
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "dispute.won",
+      "data": {
+        "object": {
+          "charge": "demo_07-delivery",
+          "currency": "EUR",
+          "dispute": "case_one",
+          "revision": 7
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "dispute.open",
+      "data": {
+        "object": {
+          "charge": "demo_07-delivery",
+          "currency": "EUR",
+          "dispute": "case_one",
+          "revision": 6
+        }
+      }
+    },
+    {
+      "id": "evt_4",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_07-delivery",
+          "currency": "EUR",
+          "amount": "6.00",
+          "refund": "credit_4"
+        }
+      }
+    }
+  ]
+}

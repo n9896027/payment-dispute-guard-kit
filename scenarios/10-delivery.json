@@ -1,0 +1,81 @@
+{
+  "id": "10-delivery",
+  "risk": "delivery",
+  "provider": "Stripe",
+  "title": "Opening replayed after win",
+  "premise": "Duplicate deliveries keep their identity even after the dispute is closed.",
+  "events": [
+    {
+      "id": "evt_1",
+      "type": "charge.captured",
+      "data": {
+        "object": {
+          "charge": "demo_10-delivery",
+          "currency": "USD",
+          "amount": "54.10",
+          "fee": "1.61"
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "dispute.open",
+      "data": {
+        "object": {
+          "charge": "demo_10-delivery",
+          "currency": "USD",
+          "dispute": "case_one",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "dispute.won",
+      "data": {
+        "object": {
+          "charge": "demo_10-delivery",
+          "currency": "USD",
+          "dispute": "case_one",
+          "revision": 2
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "dispute.open",
+      "data": {
+        "object": {
+          "charge": "demo_10-delivery",
+          "currency": "USD",
+          "dispute": "case_one",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "dispute.won",
+      "data": {
+        "object": {
+          "charge": "demo_10-delivery",
+          "currency": "USD",
+          "dispute": "case_one",
+          "revision": 2
+        }
+      }
+    },
+    {
+      "id": "evt_6",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_10-delivery",
+          "currency": "USD",
+          "amount": "4.10",
+          "refund": "credit_6"
+        }
+      }
+    }
+  ]
+}

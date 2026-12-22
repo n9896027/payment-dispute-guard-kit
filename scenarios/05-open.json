@@ -1,0 +1,49 @@
+{
+  "id": "05-open",
+  "risk": "open",
+  "provider": "Paddle",
+  "title": "Hold at the last cent",
+  "premise": "A dispute arrives with only one cent left. The refund guard still applies.",
+  "events": [
+    {
+      "event_id": "evt_1",
+      "event_type": "charge.captured",
+      "data": {
+        "charge": "demo_05-open",
+        "currency": "USD",
+        "amount": "10.00",
+        "fee": "0.30"
+      }
+    },
+    {
+      "event_id": "evt_2",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_05-open",
+        "currency": "USD",
+        "amount": "9.99",
+        "refund": "credit_2"
+      }
+    },
+    {
+      "event_id": "evt_3",
+      "event_type": "dispute.open",
+      "data": {
+        "charge": "demo_05-open",
+        "currency": "USD",
+        "dispute": "case_one",
+        "revision": 3
+      }
+    },
+    {
+      "event_id": "evt_4",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_05-open",
+        "currency": "USD",
+        "amount": "0.01",
+        "refund": "credit_4"
+      }
+    }
+  ]
+}

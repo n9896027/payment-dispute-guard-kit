@@ -1,0 +1,45 @@
+{
+  "id": "22-currency",
+  "risk": "currency",
+  "provider": "Stripe",
+  "title": "Sub-cent precision",
+  "premise": "Rounding an invalid amount could hide a discrepancy. Reject all three decimal places.",
+  "events": [
+    {
+      "id": "evt_1",
+      "type": "charge.captured",
+      "data": {
+        "object": {
+          "charge": "demo_22-currency",
+          "currency": "USD",
+          "amount": "12.34",
+          "fee": "0.44"
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_22-currency",
+          "currency": "USD",
+          "amount": "1.001",
+          "refund": "credit_2"
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_22-currency",
+          "currency": "USD",
+          "amount": "0.01",
+          "refund": "credit_3"
+        }
+      }
+    }
+  ]
+}

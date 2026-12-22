@@ -1,0 +1,57 @@
+{
+  "id": "16-balance",
+  "risk": "balance",
+  "provider": "Stripe",
+  "title": "One cent over the cap",
+  "premise": "Two credits leave $30.00. The next request is one cent too high.",
+  "events": [
+    {
+      "id": "evt_1",
+      "type": "charge.captured",
+      "data": {
+        "object": {
+          "charge": "demo_16-balance",
+          "currency": "USD",
+          "amount": "100.00",
+          "fee": "3.20"
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_16-balance",
+          "currency": "USD",
+          "amount": "20.00",
+          "refund": "credit_2"
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_16-balance",
+          "currency": "USD",
+          "amount": "50.00",
+          "refund": "credit_3"
+        }
+      }
+    },
+    {
+      "id": "evt_4",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_16-balance",
+          "currency": "USD",
+          "amount": "30.01",
+          "refund": "credit_4"
+        }
+      }
+    }
+  ]
+}

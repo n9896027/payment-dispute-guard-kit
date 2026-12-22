@@ -1,0 +1,45 @@
+{
+  "id": "01-open",
+  "risk": "open",
+  "provider": "Stripe",
+  "title": "Refund during a dispute",
+  "premise": "Support tries to refund $42 while the cardholder’s dispute is open.",
+  "events": [
+    {
+      "id": "evt_1",
+      "type": "charge.captured",
+      "data": {
+        "object": {
+          "charge": "demo_01-open",
+          "currency": "USD",
+          "amount": "120.00",
+          "fee": "3.60"
+        }
+      }
+    },
+    {
+      "id": "evt_2",
+      "type": "dispute.open",
+      "data": {
+        "object": {
+          "charge": "demo_01-open",
+          "currency": "USD",
+          "dispute": "case_one",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "id": "evt_3",
+      "type": "refund.request",
+      "data": {
+        "object": {
+          "charge": "demo_01-open",
+          "currency": "USD",
+          "amount": "42.00",
+          "refund": "credit_3"
+        }
+      }
+    }
+  ]
+}

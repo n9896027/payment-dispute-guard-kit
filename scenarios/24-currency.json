@@ -1,0 +1,39 @@
+{
+  "id": "24-currency",
+  "risk": "currency",
+  "provider": "Creem",
+  "title": "Missing decimal digit",
+  "premise": "A short decimal is rejected. Resubmit with two explicit digits for pounds.",
+  "events": [
+    {
+      "id": "evt_1",
+      "eventType": "charge.captured",
+      "object": {
+        "charge": "demo_24-currency",
+        "currency": "GBP",
+        "amount": "21.10",
+        "fee": "0.65"
+      }
+    },
+    {
+      "id": "evt_2",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_24-currency",
+        "currency": "GBP",
+        "amount": "3.5",
+        "refund": "credit_2"
+      }
+    },
+    {
+      "id": "evt_3",
+      "eventType": "refund.request",
+      "object": {
+        "charge": "demo_24-currency",
+        "currency": "GBP",
+        "amount": "3.50",
+        "refund": "credit_3"
+      }
+    }
+  ]
+}

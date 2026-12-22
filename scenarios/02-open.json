@@ -1,0 +1,49 @@
+{
+  "id": "02-open",
+  "risk": "open",
+  "provider": "Paddle",
+  "title": "Two agents, one hold",
+  "premise": "A full refund and a smaller goodwill credit arrive on the same disputed charge.",
+  "events": [
+    {
+      "event_id": "evt_1",
+      "event_type": "charge.captured",
+      "data": {
+        "charge": "demo_02-open",
+        "currency": "EUR",
+        "amount": "65.00",
+        "fee": "2.25"
+      }
+    },
+    {
+      "event_id": "evt_2",
+      "event_type": "dispute.open",
+      "data": {
+        "charge": "demo_02-open",
+        "currency": "EUR",
+        "dispute": "case_one",
+        "revision": 4
+      }
+    },
+    {
+      "event_id": "evt_3",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_02-open",
+        "currency": "EUR",
+        "amount": "65.00",
+        "refund": "credit_3"
+      }
+    },
+    {
+      "event_id": "evt_4",
+      "event_type": "refund.request",
+      "data": {
+        "charge": "demo_02-open",
+        "currency": "EUR",
+        "amount": "5.00",
+        "refund": "credit_4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "detected": 50,
+  "attempted": 50,
+  "counts": {
+    "open_bypass": 8,
+    "one_cent": 34,
+    "one_yen": 8
+  },
+  "tests": [
+    {
+      "kind": "open_bypass",
+      "id": "01-open",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "01-open",
+      "step": 3
+    },
+    {
+      "kind": "open_bypass",
+      "id": "02-open",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "02-open",
+      "step": 3
+    },
+    {
+      "kind": "open_bypass",
+      "id": "02-open",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "02-open",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "03-open",
+      "step": 2
+    },
+    {
+      "kind": "open_bypass",
+      "id": "03-open",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "03-open",
+      "step": 4
+    },
+    {
+      "kind": "open_bypass",
+      "id": "04-open",
+      "step": 3
+    },
+    {
+      "kind": "one_yen",
+      "id": "04-open",
+      "step": 3
+    },
+    {
+      "kind": "open_bypass",
+      "id": "04-open",
+      "step": 4
+    },
+    {
+      "kind": "one_yen",
+      "id": "04-open",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "05-open",
+      "step": 2
+    },
+    {
+      "kind": "open_bypass",
+      "id": "05-open",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "05-open",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "06-delivery",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "06-delivery",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "07-delivery",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "08-delivery",
+      "step": 2
+    },
+    {
+      "kind": "one_cent",
+      "id": "08-delivery",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "08-delivery",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "10-delivery",
+      "step": 6
+    },
+    {
+      "kind": "open_bypass",
+      "id": "11-resolution",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "11-resolution",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "11-resolution",
+      "step": 5
+    },
+    {
+      "kind": "one_cent",
+      "id": "12-resolution",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "13-resolution",
+      "step": 2
+    },
+    {
+      "kind": "one_yen",
+      "id": "14-resolution",
+      "step": 5
+    },
+    {
+      "kind": "one_cent",
+      "id": "15-resolution",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "16-balance",
+      "step": 2
+    },
+    {
+      "kind": "one_cent",
+      "id": "16-balance",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "16-balance",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "17-balance",
+      "step": 2
+    },
+    {
+      "kind": "one_cent",
+      "id": "17-balance",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "17-balance",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "18-balance",
+      "step": 2
+    },
+    {
+      "kind": "one_cent",
+      "id": "18-balance",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "18-balance",
+      "step": 4
+    },
+    {
+      "kind": "one_yen",
+      "id": "19-balance",
+      "step": 2
+    },
+    {
+      "kind": "one_yen",
+      "id": "19-balance",
+      "step": 3
+    },
+    {
+      "kind": "one_yen",
+      "id": "19-balance",
+      "step": 4
+    },
+    {
+      "kind": "one_cent",
+      "id": "20-balance",
+      "step": 2
+    },
+    {
+      "kind": "one_cent",
+      "id": "20-balance",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "20-balance",
+      "step": 4
+    },
+    {
+      "kind": "one_yen",
+      "id": "21-currency",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "22-currency",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "23-currency",
+      "step": 3
+    },
+    {
+      "kind": "one_cent",
+      "id": "24-currency",
+      "step": 3
+    },
+    {
+      "kind": "one_yen",
+      "id": "25-currency",
+      "step": 4
+    }
+  ]
+}
